@@ -6,7 +6,12 @@ const connect = require('./config/db');
 const { notFound, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
-app.use(cors({ origin: clientOrigin, credentials: true }));
+app.use(
+  cors({
+    origin: [clientOrigin, 'https://pulseworks-ai-1209.netlify.app'],
+    credentials: true,
+  })
+);
 app.use(express.json({ limit: '100kb' }));
 app.use(cookieParser());
 

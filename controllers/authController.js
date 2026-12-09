@@ -3,7 +3,11 @@ const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 const { jwtSecret, jwtExpiresIn, isProduction } = require('../config/env');
 
-const cookieOptions = { httpOnly: true, sameSite: 'strict', secure: isProduction };
+const cookieOptions = {
+  httpOnly: true,
+  sameSite: isProduction ? 'none' : 'strict',
+  secure: isProduction,
+};
 
 function sendSession(res, statusCode, user) {
   const token = jwt.sign({ sub: user.id, role: user.role }, jwtSecret, { expiresIn: jwtExpiresIn });

@@ -1,7 +1,14 @@
 const path = require('path');
+const dns = require('node:dns');
 require('dotenv').config({ path: path.join(__dirname, '..', '.env'), quiet: true });
 
 if (!process.env.JWT_SECRET) throw new Error('JWT_SECRET is not set (copy .env.example to .env)');
+
+const dnsServers = (process.env.DNS_SERVERS || '')
+  .split(',')
+  .map((server) => server.trim())
+  .filter(Boolean);
+if (dnsServers.length) dns.setServers(dnsServers);
 
 module.exports = {
   port: process.env.PORT || 5000,
